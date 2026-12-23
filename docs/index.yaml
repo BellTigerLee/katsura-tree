@@ -38,6 +38,16 @@ entries:
     version: 0.1.0
   katsura-leaf:
   - apiVersion: v2
+    appVersion: t25-de6a9cfcafb2
+    created: "2026-12-23T14:36:15.845262738Z"
+    description: Katsura Leaf management and inventory web interface
+    digest: 1461190c0fe78a943e3bd2c994a870f0b2e1b46ca1e9a417251800b1ea1221cf
+    name: katsura-leaf
+    type: application
+    urls:
+    - https://belltigerlee.github.io/katsura-tree/katsura-leaf-0.1.1.tgz
+    version: 0.1.1
+  - apiVersion: v2
     appVersion: t21-559e6e6a9569
     created: "2026-12-23T12:40:25.333055186Z"
     description: Katsura Leaf management and inventory web interface
@@ -48,6 +58,17 @@ entries:
     - https://belltigerlee.github.io/katsura-tree/katsura-leaf-0.1.0.tgz
     version: 0.1.0
   katsura-lumber:
+  - apiVersion: v2
+    appVersion: t25-c0b3e200bace
+    created: "2026-12-23T14:36:15.846408834Z"
+    description: Authenticated Node Identity streams and independent encrypted Ansible
+      collection
+    digest: d81d59a59984f8deda01d89bcfe7a04c488156383f6cfa0fec5307a0b7a85f69
+    name: katsura-lumber
+    type: application
+    urls:
+    - https://belltigerlee.github.io/katsura-tree/katsura-lumber-0.1.1.tgz
+    version: 0.1.1
   - apiVersion: v2
     appVersion: t21-a2dfd47f73e3
     created: "2026-12-23T12:40:25.334046561Z"
@@ -71,4 +92,4 @@ entries:
     urls:
     - https://belltigerlee.github.io/katsura-tree/katsura-stick-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-23T12:40:25.331757319Z"
+generated: "2026-12-23T14:36:15.844853395Z"
