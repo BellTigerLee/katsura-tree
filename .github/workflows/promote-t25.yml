@@ -1,0 +1,71 @@
+name: Promote reviewed T25 images
+on:
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: katsura-t25-promotion
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'BellTigerLee/katsura-tree' && github.ref == 'refs/heads/main' && github.actor == 'BellTigerLee'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: katsura-lumber
+            tag: t25-c0b3e200bace
+            digest: sha256:a08aba50ec71469fdef05e34d6b3ee0fe089e27b4d36c441b2923969af9789ff
+          - name: katsura-leaf
+            tag: t25-de6a9cfcafb2
+            digest: sha256:ec83219d69e97f2e65a08b2e5f0766ab6310bbdd8c02b72bed2a8f69c3b1e31e
+    steps:
+      - name: Ensure registry client is installed
+        run: |
+          if ! command -v skopeo >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install --no-install-recommends -y skopeo
+          fi
+          skopeo --version
+      - name: Copy pinned manifest and verify all destination blobs
+        shell: bash
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+          IMAGE: ${{ matrix.name }}
+          TAG: ${{ matrix.tag }}
+          DIGEST: ${{ matrix.digest }}
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d "$RUNNER_TEMP/t25.XXXXXXXX")
+          trap 'rm -rf -- "$work"' EXIT
+          export REGISTRY_AUTH_FILE="$work/auth.json"
+          printf '%s' "$GHCR_TOKEN" | skopeo login --authfile "$REGISTRY_AUTH_FILE" --username "$GITHUB_ACTOR" --password-stdin ghcr.io
+          unset GHCR_TOKEN
+          src="docker://docker.io/belltigerlee/$IMAGE@$DIGEST"
+          repo="docker://ghcr.io/belltigerlee/$IMAGE"
+          dst="$repo:$TAG"
+          verify() { printf '%s  %s\n' "${DIGEST#sha256:}" "$1" | sha256sum --check; }
+          skopeo inspect --no-creds --raw "$src" > "$work/source"
+          verify "$work/source"
+          if skopeo inspect --authfile "$REGISTRY_AUTH_FILE" --raw "$dst" > "$work/current" 2> "$work/error"; then
+            verify "$work/current"
+          else
+            if ! grep -Eiq 'manifest unknown|name unknown|MANIFEST_UNKNOWN|NAME_UNKNOWN|404 Not Found' "$work/error"; then
+              echo 'Destination lookup failed. Check GHCR package Actions access.' >&2
+              exit 1
+            fi
+            skopeo copy --retry-times 3 --preserve-digests --src-no-creds --dest-authfile "$REGISTRY_AUTH_FILE" "$src" "$dst"
+          fi
+          skopeo inspect --authfile "$REGISTRY_AUTH_FILE" --raw "$dst" > "$work/tag"
+          verify "$work/tag"
+          skopeo copy --retry-times 3 --preserve-digests --src-authfile "$REGISTRY_AUTH_FILE" "$repo@$DIGEST" "dir:$work/check"
+          verify "$work/check/manifest.json"
+          cd "$work/check"
+          jq -r '(.config, .layers[]) | .digest | sub("^sha256:"; "") | . + "  " + .' manifest.json | sha256sum --check
+          echo "Verified ghcr.io/belltigerlee/$IMAGE:$TAG@$DIGEST" >> "$GITHUB_STEP_SUMMARY"
