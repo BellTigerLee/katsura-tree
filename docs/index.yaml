@@ -2,6 +2,16 @@ apiVersion: v1
 entries:
   katsura-agent:
   - apiVersion: v2
+    appVersion: t21-21bf8c6261a0
+    created: "2026-12-23T12:40:25.332794128Z"
+    description: Node hardware and network inventory with receive-only LLDP
+    digest: 6354911de59db1bb90fbc8615dd2a1df0bcd947486ff35c0a9501b6a4d36d59e
+    name: katsura-agent
+    type: application
+    urls:
+    - https://belltigerlee.github.io/katsura-tree/katsura-agent-0.3.0.tgz
+    version: 0.3.0
+  - apiVersion: v2
     appVersion: 0.2.0
     created: "2026-11-21T06:17:32.823016244Z"
     description: On-demand node topology and hardware inventory with receive-only
@@ -26,4 +36,39 @@ entries:
     urls:
     - https://belltigerlee.github.io/katsura-tree/katsura-agent-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-21T06:17:32.821456105Z"
+  katsura-leaf:
+  - apiVersion: v2
+    appVersion: t21-559e6e6a9569
+    created: "2026-12-23T12:40:25.333055186Z"
+    description: Katsura Leaf management and inventory web interface
+    digest: 67756b621731e2cfa68dfac4d60744284e67515c8c025ad9e305c7bf0b11d54a
+    name: katsura-leaf
+    type: application
+    urls:
+    - https://belltigerlee.github.io/katsura-tree/katsura-leaf-0.1.0.tgz
+    version: 0.1.0
+  katsura-lumber:
+  - apiVersion: v2
+    appVersion: t21-a2dfd47f73e3
+    created: "2026-12-23T12:40:25.334046561Z"
+    description: Authenticated Node Identity streams and independent encrypted Ansible
+      collection
+    digest: 1cb557b98436ab3a7c51dea9080ba2f95fc8d0bcde16a8678c9032b484b33724
+    name: katsura-lumber
+    type: application
+    urls:
+    - https://belltigerlee.github.io/katsura-tree/katsura-lumber-0.1.0.tgz
+    version: 0.1.0
+  katsura-stick:
+  - apiVersion: v2
+    appVersion: 0.1.0-dev.2
+    created: "2026-12-23T12:40:25.33488631Z"
+    description: Single-writer Kubernetes observation server and optional per-cluster
+      sender
+    digest: 1c7e617954e46a30c29a352b41f7ed7cf7d034a59ec8e7b2bbecfbbac9291dcf
+    name: katsura-stick
+    type: application
+    urls:
+    - https://belltigerlee.github.io/katsura-tree/katsura-stick-0.1.0.tgz
+    version: 0.1.0
+generated: "2026-12-23T12:40:25.331757319Z"
