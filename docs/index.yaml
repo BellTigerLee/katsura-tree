@@ -2,6 +2,16 @@ apiVersion: v1
 entries:
   katsura-agent:
   - apiVersion: v2
+    appVersion: p2-e71efc1473b1
+    created: "2026-12-24T13:33:14.878919868Z"
+    description: Node hardware and network inventory with receive-only LLDP
+    digest: 87ab0e0f7c65ae4baaab06b8c73b48fc5090c84e22bc46a52ebefa426ca8714e
+    name: katsura-agent
+    type: application
+    urls:
+    - https://belltigerlee.github.io/katsura-tree/katsura-agent-0.4.0.tgz
+    version: 0.4.0
+  - apiVersion: v2
     appVersion: t21-21bf8c6261a0
     created: "2026-12-23T12:40:25.332794128Z"
     description: Node hardware and network inventory with receive-only LLDP
@@ -59,6 +69,17 @@ entries:
     version: 0.1.0
   katsura-lumber:
   - apiVersion: v2
+    appVersion: p2-9bb68df78574
+    created: "2026-12-24T13:33:14.880180887Z"
+    description: Authenticated Node Identity streams and independent encrypted Ansible
+      collection
+    digest: e13a2e57aafbe648f3bd5ae3b892dc44a3eefa398bea9811d9ed27f854884125
+    name: katsura-lumber
+    type: application
+    urls:
+    - https://belltigerlee.github.io/katsura-tree/katsura-lumber-0.1.2.tgz
+    version: 0.1.2
+  - apiVersion: v2
     appVersion: t25-c0b3e200bace
     created: "2026-12-23T14:36:15.846408834Z"
     description: Authenticated Node Identity streams and independent encrypted Ansible
@@ -92,4 +113,4 @@ entries:
     urls:
     - https://belltigerlee.github.io/katsura-tree/katsura-stick-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-23T14:36:15.844853395Z"
+generated: "2026-12-24T13:33:14.878146339Z"
