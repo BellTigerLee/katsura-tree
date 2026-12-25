@@ -79,6 +79,17 @@ entries:
     version: 0.1.0
   katsura-lumber:
   - apiVersion: v2
+    appVersion: p3-b344da8a8109
+    created: "2026-12-25T04:22:56.683252152Z"
+    description: Authenticated Node Identity streams and independent encrypted Ansible
+      collection
+    digest: 2722c3f8d2a487cac5b4ba2a116dc77669be311af3066ed55699a3784f4829b4
+    name: katsura-lumber
+    type: application
+    urls:
+    - https://belltigerlee.github.io/katsura-tree/katsura-lumber-0.1.4.tgz
+    version: 0.1.4
+  - apiVersion: v2
     appVersion: p2-c923b32a3358
     created: "2026-12-24T15:09:44.131635607Z"
     description: Authenticated Node Identity streams and independent encrypted Ansible
@@ -134,4 +145,4 @@ entries:
     urls:
     - https://belltigerlee.github.io/katsura-tree/katsura-stick-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-24T15:09:44.1295711Z"
+generated: "2026-12-25T04:22:56.681848511Z"
