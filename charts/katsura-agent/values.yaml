@@ -1,7 +1,7 @@
 # Both containers run from this single image.
 image:
   repository: ghcr.io/belltigerlee/katsura-agent
-  tag: ""  # Defaults to Chart.appVersion; override with --set-string image.tag=...
+  tag: "0.2.0@sha256:9cb608b20bb3b8c83b9c644195b50cba97c8b029c1f8efcaa83b41ae6a45db75"
   pullPolicy: IfNotPresent
 imagePullSecrets: []
 
@@ -49,9 +49,13 @@ lldpd:
       add: ["NET_RAW", "CHOWN", "FOWNER", "SETUID", "SETGID", "SYS_CHROOT", "KILL"]
   resources: null  # null = inherit top-level resources
 
+service:
+  enabled: false  # Opt in only on a protected network; gRPC is unauthenticated.
+  port: 9579     # Same port for the listener and Service; headless DNS has no port translation.
+
 collector:
   mode: grpc  # grpc or poll-lldp
-  grpcListen: "127.0.0.1:9579"  # Plaintext: expose only on a protected network.
+  grpcListen: ""  # Automatic Pod IP with discovery; otherwise defaults to loopback.
   # interval and verbose are used only in poll-lldp mode.
   interval: 10s
   timeout: 5s

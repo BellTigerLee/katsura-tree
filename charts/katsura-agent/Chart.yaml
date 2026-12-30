@@ -2,7 +2,7 @@ apiVersion: v2
 name: katsura-agent
 description: On-demand node topology and hardware inventory with receive-only LLDP
 type: application
-version: 0.2.0
+version: 0.2.1
 appVersion: "0.2.0"
 sources:
   - https://github.com/BellTigerLee/katsura-agent

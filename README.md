@@ -6,6 +6,18 @@ Katsura 구성 요소의 배포용 Helm 차트를 모아 둔다. 각 차트는 `
 | --- | --- |
 | [katsura-agent](charts/katsura-agent/) | Linux 노드의 LLDP 이웃을 수집하는 DaemonSet |
 
+## Katsura 로컬 저장소
+
+아래는 개발 환경의 경로 예시이며, 게시된 차트 목록이나 설치 시 필요한 경로가 아니다.
+
+| 구성 요소 | 역할 | 이 저장소 루트 기준 상대경로 |
+| --- | --- | --- |
+| Agent | 물리 하드웨어·네트워크 수집 | `../katsura-agent` |
+| Lumber | 물리 자산·토폴로지 관리 | `../katsura-lumber` |
+| Stick | Kubernetes 객체·관계 관리 | `../katsura-stick` |
+| Leaf | 통합 가시성·관리 플랫폼 | `../katsura-leaf` |
+| Tree | 공개 Helm 차트 배포 | `../katsura-tree` |
+
 ## Helm 저장소 등록 및 설치
 
 GitHub Pages에 차트가 게시된 후 사용할 수 있다. Git 저장소를 복제할 필요는 없다.
@@ -16,14 +28,14 @@ helm repo update katsura
 helm search repo katsura/katsura-agent --versions
 ```
 
-다음 명령은 현재 Kubernetes 컨텍스트의 `katsura-system` 네임스페이스에 에이전트를 설치한다. 같은 이름의 릴리스가 이미 있으면 지정한 버전으로 업데이트한다.
+다음은 **기존 0.2 계열 전용** 설치 예시다. 0.2.1은 로컬 수신이 기본이며, [Headless Service](charts/katsura-agent/README.md#headless-service로-노드별-스크랩)는 보호된 네트워크에서만 선택한다. 0.4.1 등 상위 버전의 릴리스에 이 명령을 사용하면 다운그레이드된다.
 
 ```sh
 helm upgrade --install katsura-agent katsura/katsura-agent \
-  --version 0.2.0 --namespace katsura-system --create-namespace
+  --version 0.2.1 --namespace katsura-system --create-namespace
 ```
 
-클러스터에 설치하지 않고 차트만 내려받으려면 게시 후 `helm pull katsura/katsura-agent --version 0.2.0`을 실행한다.
+클러스터에 설치하지 않고 차트만 내려받으려면 게시 후 `helm pull katsura/katsura-agent --version 0.2.1`을 실행한다.
 
 ## 차트 검증
 
@@ -53,11 +65,11 @@ docker buildx imagetools inspect "$IMAGE"
 
 이미지 공개 여부와 클러스터의 pull 권한도 확인한다. 비공개로 유지하면 설치 네임스페이스에 `read:packages` 권한의 `imagePullSecrets`가 필요하다. 배포 이미지가 나온 소스 커밋을 별도로 기록하고, 이미 배포한 버전에 다른 내용을 덮어쓰지 않는다.
 
-**2. 차트 게시** (`katsura-tree` 저장소 루트). 새 버전은 `Chart.yaml`의 `version`(차트)과 `appVersion`(기본 이미지 태그)을 확인하고 `helm lint charts/katsura-agent --strict`, `helm package charts/katsura-agent -d docs`, `helm repo index docs --url https://belltigerlee.github.io/katsura-tree` 순서로 준비한다. 기존 버전 `.tgz`는 유지한다. **이번 0.2.0은 이미 패키지와 인덱스가 준비되어 있으므로** 아래부터 실행한다.
+**2. 차트 게시** (`katsura-tree` 저장소 루트). 새 버전은 `Chart.yaml`의 `version`(차트)과 `appVersion`(기본 이미지 태그)을 확인하고 `helm lint charts/katsura-agent --strict`, `helm package charts/katsura-agent -d docs`, `helm repo index docs --url https://belltigerlee.github.io/katsura-tree` 순서로 준비한다. 기존 버전 `.tgz`는 유지한다. **이번 차트 0.2.1은 이미지 0.2.0을 그대로 사용하며 패키지와 인덱스가 준비되어 있다.** 이미지를 다시 게시하지 않고 아래부터 실행한다.
 
 ```bash
-cd /home/work8/workspace/katsura-tree
-V=0.2.0
+# katsura-tree 저장소 루트에서 실행
+V=0.2.1
 helm show chart "docs/katsura-agent-$V.tgz"
 git add -- README.md charts/katsura-agent docs/index.yaml "docs/katsura-agent-$V.tgz"
 git diff --cached --stat
@@ -71,7 +83,7 @@ git push origin main
 ```bash
 helm repo add katsura https://belltigerlee.github.io/katsura-tree --force-update
 helm repo update katsura
-helm pull katsura/katsura-agent --version 0.2.0 --destination "$(mktemp -d)"
+helm pull katsura/katsura-agent --version 0.2.1 --destination "$(mktemp -d)"
 ```
 
 `charts/`는 소스 디렉터리다. `helm repo add`를 지원하려면 별도 배포 위치(예: GitHub Pages)에서 `index.yaml`과 각 버전의 차트 패키지(`.tgz`)를 HTTPS로 제공해야 한다. Git 저장소 URL 자체는 Helm 저장소 주소가 아니다. 이미 배포된 버전은 그대로 두고, 차트 변경을 배포할 때는 해당 `Chart.yaml`의 `version`을 올린다.

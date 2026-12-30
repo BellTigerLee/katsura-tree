@@ -33,6 +33,19 @@ entries:
     version: 0.3.0
   - apiVersion: v2
     appVersion: 0.2.0
+    created: "2026-12-30T11:20:16.982725409Z"
+    description: On-demand node topology and hardware inventory with receive-only
+      LLDP
+    digest: 4bf3c87af07e733efba483cf908b2836ae64573e551607536bb347834119bb37
+    name: katsura-agent
+    sources:
+    - https://github.com/BellTigerLee/katsura-agent
+    type: application
+    urls:
+    - https://belltigerlee.github.io/katsura-tree/katsura-agent-0.2.1.tgz
+    version: 0.2.1
+  - apiVersion: v2
+    appVersion: 0.2.0
     created: "2026-11-21T06:17:32.823016244Z"
     description: On-demand node topology and hardware inventory with receive-only
       LLDP
@@ -145,4 +158,4 @@ entries:
     urls:
     - https://belltigerlee.github.io/katsura-tree/katsura-stick-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-25T04:22:56.681848511Z"
+generated: "2026-12-30T11:20:16.981690307Z"

@@ -1,4 +1,14 @@
 {{- $v := .Values -}}
+{{- if not (kindIs "bool" $v.service.enabled) -}}
+  {{- fail "service.enabled must be a boolean" -}}
+{{- end -}}
+{{- $discover := and (eq $v.collector.mode "grpc") $v.service.enabled -}}
+{{- if and $discover $v.collector.grpcListen -}}
+  {{- fail "headless discovery binds to the Pod IP; clear collector.grpcListen or set service.enabled=false" -}}
+{{- end -}}
+{{- if and $discover (not (and (regexMatch "^[1-9][0-9]{0,4}$" (toString $v.service.port)) (le (int $v.service.port) 65535))) -}}
+  {{- fail "service.port must be a TCP port from 1 to 65535" -}}
+{{- end -}}
 {{- $image := printf "%s:%s" $v.image.repository (default .Chart.AppVersion $v.image.tag) -}}
 {{- if not (has $v.collector.mode (list "grpc" "poll-lldp")) -}}
   {{- fail "collector.mode must be grpc or poll-lldp" -}}
@@ -79,7 +89,7 @@ spec:
             - {{ $v.collector.timeout | quote }}
             {{- if eq $v.collector.mode "grpc" }}
             - "--grpc-listen"
-            - {{ required "collector.grpcListen is required in grpc mode" $v.collector.grpcListen | quote }}
+            - {{ ternary (printf "[$(POD_IP)]:%d" (int $v.service.port)) (default "127.0.0.1:9579" $v.collector.grpcListen) $discover | quote }}
             {{- else }}
             - "--poll-lldp"
             - "-interval"
@@ -96,10 +106,25 @@ spec:
             - {{ . | quote }}
             {{- end }}
           env:
+            {{- if $discover }}
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            {{- end }}
             - name: NODE_NAME
               valueFrom:
                 fieldRef:
                   fieldPath: spec.nodeName
+          {{- if $discover }}
+          ports:
+            - name: grpc
+              containerPort: {{ $v.service.port | int }}
+              protocol: TCP
+          readinessProbe:
+            tcpSocket:
+              port: grpc
+          {{- end }}
           securityContext:
             {{- toYaml $v.collector.securityContext | nindent 12 }}
           resources:
