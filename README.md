@@ -1,10 +1,11 @@
 # Katsura Helm Charts
 
-Katsura 구성 요소의 배포용 Helm 차트를 모아 둔다. 각 차트는 `charts/<차트 이름>/`에서 독립적으로 버전을 관리하고 설치한다. 애플리케이션 코드와 Docker 이미지는 이 저장소에서 빌드하지 않는다.
+Katsura 구성 요소의 배포용 Helm 차트를 모아 둔다. 배포된 차트와 버전은 [공개 인덱스](docs/index.yaml)에서 확인한다. 애플리케이션 코드와 Docker 이미지는 이 저장소에서 빌드하지 않는다.
 
 | 차트 | 용도 |
 | --- | --- |
 | [katsura-agent](charts/katsura-agent/) | Linux 노드의 LLDP 이웃을 수집하는 DaemonSet |
+| [katsura-stick](docs/katsura-stick-0.1.1.tgz) | Kubernetes 관측 서버, 선택적 Collector와 관측기. 서버·관측기 이미지 `0.1.0-dev.8`의 digest 고정 |
 
 ## Katsura 로컬 저장소
 
@@ -27,6 +28,19 @@ helm repo add katsura https://belltigerlee.github.io/katsura-tree
 helm repo update katsura
 helm search repo katsura/katsura-agent --versions
 ```
+
+### Stick 0.1.1
+
+Lumber와 마찬가지로 Helm 저장소에서 패키지를 받는다. 기본값은 모든 구성 요소가 꺼져 있다. 아래 명령은 단독 설치 예시를 **렌더링만** 한다.
+
+```sh
+helm pull katsura/katsura-stick --version 0.1.1 --untar
+helm template stick ./katsura-stick -n telemetry -f ./katsura-stick/examples/standalone.yaml
+```
+
+설치 전 패키지의 `README.md`를 확인하고 예시의 클러스터 UID와 송신자 DNS를 실제 값으로 바꿔 별도의 사이트 파일로 관리한다. cert-manager와 mTLS가 필수다. 0.1.0의 수동 TLS 설정은 그대로 재사용할 수 없다. 기존 Collector가 이미 송신 중이면 중복 수집하지 않도록 `sender.enabled=false`를 유지한다.
+
+### Agent 0.2 계열
 
 다음은 **기존 0.2 계열 전용** 설치 예시다. 0.2.1은 로컬 수신이 기본이며, [Headless Service](charts/katsura-agent/README.md#headless-service로-노드별-스크랩)는 보호된 네트워크에서만 선택한다. 0.4.1 등 상위 버전의 릴리스에 이 명령을 사용하면 다운그레이드된다.
 

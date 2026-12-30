@@ -148,6 +148,17 @@ entries:
     version: 0.1.0
   katsura-stick:
   - apiVersion: v2
+    appVersion: 0.1.0-dev.8
+    created: "2026-12-30T11:38:13.767135851Z"
+    description: Single-writer Kubernetes observation server and optional per-cluster
+      sender
+    digest: f08244be1911527c0dff3039fd12f8f2faeabd2d8124380e3282362d30952715
+    name: katsura-stick
+    type: application
+    urls:
+    - https://belltigerlee.github.io/katsura-tree/katsura-stick-0.1.1.tgz
+    version: 0.1.1
+  - apiVersion: v2
     appVersion: 0.1.0-dev.2
     created: "2026-12-23T12:40:25.33488631Z"
     description: Single-writer Kubernetes observation server and optional per-cluster
@@ -158,4 +169,4 @@ entries:
     urls:
     - https://belltigerlee.github.io/katsura-tree/katsura-stick-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-30T11:20:16.981690307Z"
+generated: "2026-12-30T11:38:13.764260385Z"
